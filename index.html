@@ -420,6 +420,11 @@ document.getElementById('lang').addEventListener('click', () => {
   applyLang();
 });
 applyLang();
+// Product links (p/<id>.html) land on #item-<id>; cards are built by JS, so scroll after render.
+if (location.hash.startsWith('#item-')) {
+  const el = document.getElementById(location.hash.slice(1));
+  if (el) requestAnimationFrame(() => el.scrollIntoView({block:'center'}));
+}
 </script>
 </body>
 </html>
