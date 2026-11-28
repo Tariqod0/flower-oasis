@@ -313,6 +313,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-con
 
 <script>
 const WA = '966540778885';
+const SITE = 'https://tariqod0.github.io/flower-oasis/'; // product links in WhatsApp messages; update if the domain changes
 const products = [
   {img:'p07', occ:['wedding'], ar:['تنسيقة المهر','جوري أحمر وليليوم مع مراوح عملة نقدية'], en:['Mahr arrangement','Red roses and lilies with cash fans']},
   {img:'p00', occ:['wedding','grad'], top:true, ar:['عقد ورد جوري','عقد جوري أحمر مع جبسوفيلا للعريس والخريج'], en:['Rose garland','Red rose garland with baby’s breath for grooms and graduates']},
@@ -354,7 +355,7 @@ const T = {
     visitH:'زورنا أو اطلب توصيل',addrL:'العنوان',addr:'طريق الأمير متعب بن عبدالعزيز، حي الصفا، جدة 23453',phoneL:'الجوال وواتساب',hoursL:'أوقات العمل',hours1:'الأحد – الخميس: 8:30 ص – 2:30 م، و 4:30 م – 11 م',hours2:'الجمعة والسبت: 4:30 م – 11 م',delL:'التوصيل',del:'خدمة التوصيل متوفرة — اسألنا عن منطقتك',call:'اتصل بنا',dir:'الاتجاهات',city:'جدة، المملكة العربية السعودية',
     occ:{all:'عندك فكرة خاصة؟ نصمم لك تنسيق على ذوقك.',wedding:'تجهيز زواج أو ملكة؟ أرسل لنا التاريخ والثيم.',grad:'مبروك التخرج! نجهز الباقة أو نزين السيارة.',baby:'الحمد لله على السلامة! نجهز غرفة المولود والبالونات.',love:'هدية لشخص غالي؟ نضيف بطاقة بكلامك.',party:'حفلة أو فعالية؟ أخبرنا بالمكان والعدد.'},
     occName:{all:'',wedding:'زواج / ملكة',grad:'تخرج',baby:'مواليد',love:'إهداء',party:'حفلة / فعالية'},
-    msgHi:'السلام عليكم، وصلتكم من الموقع.',msgItem:'أبغى أطلب: ',msgOcc:'المناسبة: ',langBtn:'English',langLabel:'Switch to English'},
+    msgHi:'السلام عليكم، وصلتكم من الموقع.',msgItem:'أبغى أطلب: ',msgAsk:'كم سعرها؟ ومتى أقدر أستلمها، أو متى توصلوني؟',msgOcc:'المناسبة: ',langBtn:'English',langLabel:'Switch to English'},
   en:{brand:'Flower Oasis',navShop:'Arrangements',navServices:'Services',navVisit:'Visit & contact',eyebrow:'🌹 Florist in Al Safa, Jeddah',
     h1:'Fresh flowers styled <em>for every occasion</em>',lead:'Bouquets, party and newborn-room styling, car decoration, rose garlands and gift wrapping. Pick your occasion and order straight on WhatsApp — we deliver.',
     skip:'Skip to arrangements',brandSub:'وردة الواحة · جدة',title:'Flower Oasis | وردة الواحة — Florist in Jeddah',
@@ -367,7 +368,7 @@ const T = {
     visitH:'Visit us or order delivery',addrL:'Address',addr:'Prince Mutaib bin Abdulaziz Rd, Al Safa, Jeddah 23453',phoneL:'Phone & WhatsApp',hoursL:'Hours',hours1:'Sun – Thu: 8:30 am – 2:30 pm, and 4:30 – 11 pm',hours2:'Fri & Sat: 4:30 – 11 pm',delL:'Delivery',del:'Delivery available — ask about your area',call:'Call us',dir:'Directions',city:'Jeddah, Saudi Arabia',
     occ:{all:'Have something special in mind? We’ll design it for you.',wedding:'Planning a wedding? Send us the date and theme.',grad:'Congratulations, graduate! Bouquets and car decoration.',baby:'Welcome, little one! Newborn rooms and balloons.',love:'A gift for someone dear? We’ll add a card in your words.',party:'Party or event? Tell us the venue and guest count.'},
     occName:{all:'',wedding:'Wedding',grad:'Graduation',baby:'Newborn',love:'Gift',party:'Party / event'},
-    msgHi:'Hello, I found you through your website.',msgItem:'I’d like to order: ',msgOcc:'Occasion: ',langBtn:'العربية',langLabel:'التبديل إلى العربية'}
+    msgHi:'Hello, I found you through your website.',msgItem:'I’d like to order: ',msgAsk:'How much is it? And when can I pick it up, or when can you deliver it?',msgOcc:'Occasion: ',langBtn:'العربية',langLabel:'التبديل إلى العربية'}
 };
 let lang = 'ar', occ = 'all';
 try{ const s = localStorage.getItem('fo-lang'); if(s==='en'||s==='ar') lang = s; }catch(e){}
@@ -378,9 +379,10 @@ function renderGrid(){
   const t = T[lang], g = document.getElementById('grid');
   g.innerHTML = products.map(p => {
     const [name, desc] = p[lang];
-    const msg = t.msgHi + '\n' + t.msgItem + name + (occ!=='all' ? '\n' + t.msgOcc + t.occName[occ] : '');
+    const msg = t.msgHi + '\n' + t.msgItem + name + '\n' + SITE + 'p/' + p.img + '.html'
+      + (occ!=='all' ? '\n' + t.msgOcc + t.occName[occ] : '') + '\n\n' + t.msgAsk;
     const show = occ==='all' || p.occ.includes(occ);
-    return `<article class="card"${show?'':' hidden'}>
+    return `<article class="card" id="item-${p.img}"${show?'':' hidden'}>
       <div class="ph"><img src="img/ig/${p.img}.jpg" alt="${name} — ${desc}" loading="lazy" width="480" height="600"${p.top?' class="top"':''}></div>
       <div class="body"><h3>${name}</h3><p class="meta">${desc}</p>
       <div class="order"><small>${t.askPrice}</small><a href="${wa(msg)}" target="_blank" rel="noopener" aria-label="${t.orderBtn}: ${name}">${t.orderBtn}</a></div></div>
